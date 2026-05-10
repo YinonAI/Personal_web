@@ -17,16 +17,16 @@ export default async function IndexPage({params}: Props) {
   setRequestLocale(locale);
 
   return (
-    <main className="min-h-screen relative overflow-hidden bg-[#fafbff]">
+    <main className="min-h-screen relative overflow-hidden bg-bg-primary dot-bg">
       <Navbar />
       <Hero />
       <Portfolio />
       <Services />
       <TechStack />
-      <div className="relative z-10 py-16 border-t border-violet-100/30">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div className="relative z-10 py-20 border-t border-stone-200 bg-white">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <AILab />
-          <div className="lg:mt-24">
+          <div className="lg:mt-16">
             <LiveWidget />
           </div>
         </div>

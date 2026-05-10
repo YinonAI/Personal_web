@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {Send, Bot, Sparkles} from 'lucide-react';
+import {Send, Terminal, Activity} from 'lucide-react';
 import {motion} from 'framer-motion';
 
 export default function AILab() {
@@ -56,56 +56,46 @@ export default function AILab() {
   };
 
   return (
-    <div id="ai-lab" className="w-full relative z-10">
-      <div className="text-center mb-10">
-        <h2 className="text-3xl font-extrabold mb-3 text-[#1a1a2e] tracking-tight" style={{fontFamily: 'var(--font-outfit)'}}>
+    <div id="ai-lab" className="w-full">
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold mb-2 text-text-primary" style={{fontFamily: 'var(--font-outfit)'}}>
           {t('title')}
         </h2>
-        <div className="section-line mx-auto mb-4" />
-        <p className="text-[#8888aa] font-medium">Interactive Vercel AI SDK integration.</p>
+        <p className="text-sm text-text-secondary">Interactive LLM integration via Vercel AI SDK.</p>
       </div>
 
-      <div className="glass-card rounded-3xl flex flex-col h-[450px] shadow-violet">
+      <div className="bg-white border border-stone-200 rounded-lg flex flex-col h-[400px] shadow-sm">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-violet-100/50 flex items-center gap-3 relative z-10">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
-            <Sparkles size={14} className="text-white" />
+        <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between bg-stone-50/50 rounded-t-lg">
+          <div className="flex items-center gap-2">
+            <Terminal size={14} className="text-stone-400" />
+            <span className="text-xs font-mono font-medium text-text-secondary">agent_session_x86</span>
           </div>
-          <div>
-            <div className="text-sm font-semibold text-[#1a1a2e]">AI Assistant</div>
-            <div className="text-xs text-emerald-500 flex items-center gap-1.5 font-medium">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Online
-            </div>
+          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-evergreen-900 bg-evergreen-50 px-2 py-0.5 rounded border border-evergreen-100">
+            <span className="w-1.5 h-1.5 bg-evergreen-600 rounded-full animate-pulse" />
+            Connected
           </div>
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4 relative z-10">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-bg-primary/30">
           {messages.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-[#8888aa] gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-violet-50 border border-violet-100 flex items-center justify-center">
-                <Bot size={32} className="text-violet-300" />
-              </div>
-              <p className="font-medium text-center text-sm">Start a conversation to see the AI agent in action.</p>
+            <div className="flex flex-col items-center justify-center h-full text-stone-400 gap-3">
+              <Activity size={24} className="text-stone-300" />
+              <p className="font-mono text-xs text-center">System ready. Awaiting input...</p>
             </div>
           ) : (
             messages.map(m => (
               <motion.div
                 key={m.id}
-                initial={{opacity: 0, y: 10}}
+                initial={{opacity: 0, y: 5}}
                 animate={{opacity: 1, y: 0}}
                 className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
-                {m.role !== 'user' && (
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center shrink-0 mt-1 shadow-sm">
-                    <Bot size={14} className="text-white" />
-                  </div>
-                )}
-                <div className={`max-w-[80%] rounded-2xl p-4 text-sm leading-relaxed ${
+                <div className={`max-w-[85%] rounded px-4 py-2.5 text-sm ${
                   m.role === 'user' 
-                    ? 'bg-gradient-to-br from-violet-500 to-pink-500 text-white rounded-tr-sm shadow-lg shadow-violet-500/15' 
-                    : 'bg-violet-50/80 border border-violet-100 text-[#1a1a2e] rounded-tl-sm'
+                    ? 'bg-evergreen-900 text-white shadow-sm' 
+                    : 'bg-white border border-stone-200 text-text-primary shadow-sm'
                 }`}>
                   {m.content}
                 </div>
@@ -113,32 +103,27 @@ export default function AILab() {
             ))
           )}
           {isLoading && (
-            <div className="flex gap-3 items-center">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center shadow-sm">
-                <Bot size={14} className="text-white" />
-              </div>
-              <div className="flex gap-1.5 p-3">
-                <span className="w-2 h-2 bg-violet-300 rounded-full animate-bounce" style={{animationDelay: '0ms'}} />
-                <span className="w-2 h-2 bg-pink-300 rounded-full animate-bounce" style={{animationDelay: '150ms'}} />
-                <span className="w-2 h-2 bg-orange-300 rounded-full animate-bounce" style={{animationDelay: '300ms'}} />
-              </div>
+            <div className="flex gap-2 items-center p-2">
+              <span className="w-1.5 h-1.5 bg-stone-400 rounded-full animate-bounce" style={{animationDelay: '0ms'}} />
+              <span className="w-1.5 h-1.5 bg-stone-400 rounded-full animate-bounce" style={{animationDelay: '150ms'}} />
+              <span className="w-1.5 h-1.5 bg-stone-400 rounded-full animate-bounce" style={{animationDelay: '300ms'}} />
             </div>
           )}
         </div>
         
         {/* Input */}
-        <form onSubmit={handleSubmit} className="p-4 border-t border-violet-100/50 relative z-10">
+        <form onSubmit={handleSubmit} className="p-3 border-t border-stone-200 bg-white rounded-b-lg">
           <div className="relative flex items-center">
             <input
-              className="w-full bg-violet-50/50 text-[#1a1a2e] rounded-xl pl-5 pr-12 py-3.5 md:ps-5 md:pr-12 rtl:pr-5 rtl:pl-12 focus:outline-none focus:ring-2 focus:ring-violet-400/30 border border-violet-100 transition-all placeholder:text-[#8888aa] text-sm"
+              className="w-full bg-stone-50 text-sm text-text-primary rounded-md pl-3 pr-10 py-2.5 rtl:pr-3 rtl:pl-10 focus:outline-none focus:ring-1 focus:ring-evergreen-900 border border-stone-200 placeholder:text-stone-400 transition-all font-mono"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={t('chat_placeholder')}
+              placeholder="> enter command..."
             />
             <button 
               type="submit" 
               disabled={isLoading || !input.trim()}
-              className="absolute right-2 rtl:left-2 rtl:right-auto p-2.5 bg-gradient-to-r from-violet-500 to-pink-500 hover:from-violet-600 hover:to-pink-600 disabled:opacity-30 text-white rounded-lg transition-all duration-300 shadow-sm"
+              className="absolute right-1.5 rtl:left-1.5 rtl:right-auto p-1.5 bg-evergreen-900 hover:bg-evergreen-800 disabled:bg-stone-300 text-white rounded transition-colors"
             >
               <Send size={14} />
             </button>

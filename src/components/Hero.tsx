@@ -2,167 +2,66 @@
 
 import {useTranslations} from 'next-intl';
 import {motion} from 'framer-motion';
-import {ArrowRight, Mail, Sparkles, Zap} from 'lucide-react';
-import {useEffect, useState} from "react";
-import Particles, {initParticlesEngine} from "@tsparticles/react";
-import {loadSlim} from "@tsparticles/slim";
+import {ArrowRight, BarChart2} from 'lucide-react';
 
 export default function Hero() {
   const t = useTranslations('Hero');
-  const [init, setInit] = useState(false);
-
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
-
   const words = t('headline').split(' ');
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      {/* Colorful Aurora */}
-      <div className="aurora-light" />
-      
-      {/* Soft Grid */}
-      <div className="absolute inset-0 soft-grid z-[1]" />
-
-      {/* Floating Color Blobs */}
-      <div className="blob w-[400px] h-[400px] bg-violet-400 top-20 -right-20 z-[1]" />
-      <div className="blob w-[300px] h-[300px] bg-pink-400 bottom-20 -left-20 z-[1]" />
-      <div className="blob w-[250px] h-[250px] bg-orange-300 top-1/2 left-1/3 z-[1]" />
-
-      {/* Interactive Particles */}
-      <div className="absolute inset-0 z-[2] opacity-25">
-        {init && (
-          <Particles
-            id="tsparticles"
-            options={{
-              background: { color: { value: "transparent" } },
-              fpsLimit: 120,
-              interactivity: {
-                events: {
-                  onHover: { enable: true, mode: "grab" },
-                },
-                modes: {
-                  grab: { distance: 160, links: { opacity: 0.3 } },
-                },
-              },
-              particles: {
-                color: { value: ["#7c3aed", "#ec4899", "#3b82f6", "#f97316"] },
-                links: {
-                  color: "#a855f7",
-                  distance: 180,
-                  enable: true,
-                  opacity: 0.12,
-                  width: 1,
-                },
-                move: {
-                  direction: "none",
-                  enable: true,
-                  outModes: { default: "bounce" },
-                  random: true,
-                  speed: 0.6,
-                  straight: false,
-                },
-                number: { density: { enable: true }, value: 40 },
-                opacity: { value: 0.35 },
-                shape: { type: "circle" },
-                size: { value: { min: 1, max: 3 } },
-              },
-              detectRetina: true,
-            }}
-          />
-        )}
-      </div>
-
+    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-bg-primary dot-bg">
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <motion.div
-          initial={{opacity: 0, y: 40}}
+          initial={{opacity: 0, y: 30}}
           animate={{opacity: 1, y: 0}}
-          transition={{duration: 1, ease: [0.25, 0.46, 0.45, 0.94]}}
+          transition={{duration: 0.8, ease: "easeOut"}}
         >
           {/* Badge */}
-          <motion.div
-            initial={{opacity: 0, scale: 0.9}}
-            animate={{opacity: 1, scale: 1}}
-            transition={{delay: 0.2, duration: 0.6}}
-            className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full bg-white/70 backdrop-blur-lg border border-violet-200/50 text-sm font-semibold text-violet-700 shadow-violet"
-          >
-            <Sparkles size={14} className="text-violet-500" />
-            AI Automation  •  Data Intelligence  •  Smart Systems
-          </motion.div>
+          <div className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-evergreen-50 border border-evergreen-100 text-xs font-semibold text-evergreen-900 shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-evergreen-600 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-evergreen-600"></span>
+            </span>
+            Enterprise AI Solutions
+          </div>
 
           {/* Headline */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-8 leading-[1.05]" style={{fontFamily: 'var(--font-outfit), var(--font-inter), system-ui'}}>
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1] text-text-primary" style={{fontFamily: 'var(--font-outfit)'}}>
             {words.map((word, i) => (
-              <motion.span
+              <span
                 key={i}
-                initial={{opacity: 0, y: 20}}
-                animate={{opacity: 1, y: 0}}
-                transition={{delay: 0.3 + i * 0.06, duration: 0.6}}
-                className={i >= 3 ? "text-gradient-vivid" : "text-[#1a1a2e]"}
+                className={i >= 3 ? "text-evergreen-900" : ""}
               >
                 {word}{' '}
-              </motion.span>
+              </span>
             ))}
           </h1>
 
           {/* Subtitle */}
-          <motion.p
-            initial={{opacity: 0}}
-            animate={{opacity: 1}}
-            transition={{delay: 0.8, duration: 0.8}}
+          <p
             dir="auto"
-            className="text-lg md:text-xl text-[#555580] mb-14 max-w-2xl mx-auto leading-relaxed font-medium"
+            className="text-lg md:text-xl text-text-secondary mb-10 max-w-2xl mx-auto leading-relaxed"
           >
             {t('sub_headline')}
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{opacity: 0, y: 20}}
-            animate={{opacity: 1, y: 0}}
-            transition={{delay: 1, duration: 0.6}}
-            className="flex flex-col sm:flex-row items-center justify-center gap-5"
-          >
-            <motion.a
-              whileHover={{scale: 1.04, y: -2}}
-              whileTap={{scale: 0.97}}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
               href="#portfolio"
-              className="flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-500 text-white px-9 py-4 rounded-2xl font-semibold shadow-lg shadow-violet-500/25 transition-all duration-300 hover:shadow-violet-500/40"
+              className="flex items-center gap-2 bg-evergreen-900 text-white px-8 py-3.5 rounded-lg font-medium shadow-soft hover:bg-evergreen-800 transition-colors"
             >
               {t('cta_projects')}
               <ArrowRight size={18} />
-            </motion.a>
-            <motion.a
-              whileHover={{scale: 1.04, y: -2}}
-              whileTap={{scale: 0.97}}
+            </a>
+            <a
               href="#contact"
-              className="flex items-center gap-2.5 bg-white/80 backdrop-blur-lg text-[#1a1a2e] px-9 py-4 rounded-2xl font-semibold border border-violet-200/50 shadow-lg shadow-violet-100/30 transition-all duration-300 hover:border-violet-300 hover:shadow-violet-200/50"
+              className="flex items-center gap-2 bg-white text-text-primary px-8 py-3.5 rounded-lg font-medium border border-stone-200 shadow-sm hover:bg-stone-50 transition-colors"
             >
-              <Mail size={18} className="text-violet-500" />
+              <BarChart2 size={18} className="text-evergreen-900" />
               {t('cta_cv')}
-            </motion.a>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{opacity: 0}}
-          animate={{opacity: 1}}
-          transition={{delay: 1.5}}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{y: [0, 8, 0]}}
-            transition={{duration: 2, repeat: Infinity, ease: "easeInOut"}}
-            className="w-6 h-10 rounded-full border-2 border-violet-300/30 flex items-start justify-center p-1.5"
-          >
-            <motion.div className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-          </motion.div>
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>
