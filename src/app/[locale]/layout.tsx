@@ -1,16 +1,17 @@
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
-import {notFound} from 'next/navigation'; // No, should be from 'next/navigation' but next-intl provides robust ways.
+import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 import type {Metadata} from 'next';
-import {Inter, Outfit} from 'next/font/google'; // Actually, let's use Inter for EN, Assistant/Heebo for HE? Or just a system font stack
+import {Inter, Outfit} from 'next/font/google';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 
 export const metadata: Metadata = {
-  title: 'AI Implementation Specialist | Mechanical Engineer Data Analyst',
-  description: 'Business Intelligence Expert Israel. Bridging Mechanical Precision with Data Intelligence.',
+  title: 'Yinon AI | AI Automation & Data Intelligence Agency',
+  description: 'We architect intelligent automation systems, deploy custom AI agents, and build data-driven dashboards that drive measurable ROI for modern businesses.',
 };
 
 export default async function LocaleLayout({
@@ -36,7 +37,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir}>
-      <body className={`${inter.className} bg-slate-50 text-slate-900 antialiased min-h-screen selection:bg-blue-500/30`}>
+      <body className={`${inter.variable} ${outfit.variable} font-sans bg-[#0a0a0f] text-[#f0f0f5] antialiased min-h-screen`}>
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

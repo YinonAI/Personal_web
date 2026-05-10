@@ -1,39 +1,89 @@
 @import "tailwindcss";
 
 @theme {
-  --color-nordic-bg: #ffffff; /* pure white */
-  --color-nordic-card: rgba(255, 255, 255, 0.6); /* highly transparent white */
-  --color-nordic-text: #0f172a; /* slate-900 */
-  --color-nordic-muted: #64748b; /* slate-500 */
-  --color-nordic-accent: #2563eb; /* blue-600 */
+  /* ── Deep Space Color Palette ── */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #0f1117;
+  --color-bg-tertiary: #161822;
+  --color-bg-card: rgba(22, 24, 34, 0.6);
   
-  --font-sans: "Inter", "Assistant", sans-serif;
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a3b5;
+  --color-text-muted: #6b6f85;
+  
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-emerald: #10b981;
+  --color-accent-amber: #f59e0b;
+  --color-accent-rose: #f43f5e;
+  
+  --color-glow-blue: rgba(59, 130, 246, 0.15);
+  --color-glow-purple: rgba(139, 92, 246, 0.15);
+  --color-glow-cyan: rgba(6, 182, 212, 0.15);
+  
+  --font-sans: "Inter", "Assistant", system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
 }
 
 @layer utilities {
+  /* ── Glass Panel ── */
   .glass-panel {
-    @apply bg-white/40 backdrop-blur-[12px] border border-white/60 shadow-xl shadow-slate-200/50 relative overflow-hidden;
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-2xl shadow-black/20 relative overflow-hidden;
   }
-  
-  /* Hover glow effect for CTA and cards */
-  .hover-glow {
-    @apply transition-all duration-300;
-  }
-  .hover-glow:hover {
-    @apply shadow-[0_0_20px_rgba(37,99,235,0.3)] border-blue-400/50 -translate-y-1;
+  .glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%);
+    pointer-events: none;
   }
 
-  /* Animated gradient text */
+  /* ── Glass Panel Hover ── */
+  .hover-glow {
+    @apply transition-all duration-500 ease-out;
+  }
+  .hover-glow:hover {
+    @apply shadow-[0_0_40px_rgba(59,130,246,0.12)] border-white/[0.15] -translate-y-1;
+  }
+
+  /* ── Gradient Text ── */
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400;
     background-size: 200% auto;
-    animation: gradientFlow 5s linear infinite;
+    animation: gradientFlow 6s ease-in-out infinite;
+  }
+  
+  .text-gradient-warm {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-rose-400 to-purple-400;
+  }
+
+  /* ── Section Divider ── */
+  .section-line {
+    @apply w-16 h-0.5 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 rounded-full;
+  }
+
+  /* ── Dot Grid Pattern ── */
+  .dot-grid {
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* ── Noise Texture Overlay ── */
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.015;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
   }
 }
 
 :root {
-  --background: var(--color-nordic-bg);
-  --foreground: var(--color-nordic-text);
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
 }
 
 body {
@@ -45,15 +95,34 @@ body {
   box-sizing: border-box;
 }
 
-html[dir="rtl"] {
-  font-family: "Assistant", "Heebo", sans-serif;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Aurora Mesh Gradient */
+html[dir="rtl"] {
+  font-family: "Assistant", "Heebo", system-ui, sans-serif;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ── Aurora Background ── */
 .aurora-bg {
   position: absolute;
   inset: 0;
-  background-color: #ffffff;
+  background-color: var(--color-bg-primary);
   overflow: hidden;
   z-index: 0;
 }
@@ -61,37 +130,52 @@ html[dir="rtl"] {
 .aurora-bg::after {
   content: "";
   position: absolute;
-  width: 150vw;
-  height: 150vh;
-  top: -25vh;
-  left: -25vw;
-  opacity: 0.6;
+  width: 120vw;
+  height: 120vh;
+  top: -10vh;
+  left: -10vw;
+  opacity: 0.4;
   pointer-events: none;
-  filter: blur(80px);
+  filter: blur(100px);
 }
 .aurora-bg::before {
-  background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.2) 0%, transparent 60%),
-              radial-gradient(circle at 70% 70%, rgba(6, 182, 212, 0.2) 0%, transparent 60%);
-  animation: float1 20s infinite alternate ease-in-out;
+  background: radial-gradient(circle at 20% 40%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+              radial-gradient(circle at 80% 60%, rgba(6, 182, 212, 0.2) 0%, transparent 50%);
+  animation: float1 25s infinite alternate ease-in-out;
 }
 .aurora-bg::after {
-  background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 60%),
-              radial-gradient(circle at 30% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
-  animation: float2 25s infinite alternate ease-in-out;
+  background: radial-gradient(circle at 60% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+              radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 50%);
+  animation: float2 30s infinite alternate ease-in-out;
 }
 
 @keyframes float1 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-5%, 5%) scale(1.1); }
-  100% { transform: translate(5%, -5%) scale(0.9); }
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(-3%, 4%) scale(1.05) rotate(1deg); }
+  100% { transform: translate(3%, -3%) scale(0.95) rotate(-1deg); }
 }
 @keyframes float2 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(5%, -5%) scale(1.1); }
-  100% { transform: translate(-5%, 5%) scale(0.9); }
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(4%, -3%) scale(1.08) rotate(-1deg); }
+  100% { transform: translate(-3%, 4%) scale(0.92) rotate(1deg); }
 }
 @keyframes gradientFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+/* ── Glow Orb (for sections) ── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #f0f0f5;
 }
