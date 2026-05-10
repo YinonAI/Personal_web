@@ -2,7 +2,7 @@
 
 import {useTranslations} from 'next-intl';
 import {motion} from 'framer-motion';
-import {ArrowRight, Mail, Sparkles} from 'lucide-react';
+import {ArrowRight, Mail, Sparkles, Zap} from 'lucide-react';
 import {useEffect, useState} from "react";
 import Particles, {initParticlesEngine} from "@tsparticles/react";
 import {loadSlim} from "@tsparticles/slim";
@@ -23,14 +23,19 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      {/* Aurora Background */}
-      <div className="aurora-bg" />
+      {/* Colorful Aurora */}
+      <div className="aurora-light" />
       
-      {/* Dot Grid */}
-      <div className="absolute inset-0 dot-grid z-[1]" />
+      {/* Soft Grid */}
+      <div className="absolute inset-0 soft-grid z-[1]" />
+
+      {/* Floating Color Blobs */}
+      <div className="blob w-[400px] h-[400px] bg-violet-400 top-20 -right-20 z-[1]" />
+      <div className="blob w-[300px] h-[300px] bg-pink-400 bottom-20 -left-20 z-[1]" />
+      <div className="blob w-[250px] h-[250px] bg-orange-300 top-1/2 left-1/3 z-[1]" />
 
       {/* Interactive Particles */}
-      <div className="absolute inset-0 z-[2] opacity-30">
+      <div className="absolute inset-0 z-[2] opacity-25">
         {init && (
           <Particles
             id="tsparticles"
@@ -46,12 +51,12 @@ export default function Hero() {
                 },
               },
               particles: {
-                color: { value: "#6366f1" },
+                color: { value: ["#7c3aed", "#ec4899", "#3b82f6", "#f97316"] },
                 links: {
-                  color: "#8b5cf6",
+                  color: "#a855f7",
                   distance: 180,
                   enable: true,
-                  opacity: 0.15,
+                  opacity: 0.12,
                   width: 1,
                 },
                 move: {
@@ -59,13 +64,13 @@ export default function Hero() {
                   enable: true,
                   outModes: { default: "bounce" },
                   random: true,
-                  speed: 0.8,
+                  speed: 0.6,
                   straight: false,
                 },
-                number: { density: { enable: true }, value: 50 },
-                opacity: { value: 0.3 },
+                number: { density: { enable: true }, value: 40 },
+                opacity: { value: 0.35 },
                 shape: { type: "circle" },
-                size: { value: { min: 1, max: 2.5 } },
+                size: { value: { min: 1, max: 3 } },
               },
               detectRetina: true,
             }}
@@ -84,9 +89,9 @@ export default function Hero() {
             initial={{opacity: 0, scale: 0.9}}
             animate={{opacity: 1, scale: 1}}
             transition={{delay: 0.2, duration: 0.6}}
-            className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full border border-white/[0.08] bg-white/[0.04] backdrop-blur-lg text-sm font-medium text-purple-300"
+            className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full bg-white/70 backdrop-blur-lg border border-violet-200/50 text-sm font-semibold text-violet-700 shadow-violet"
           >
-            <Sparkles size={14} className="text-purple-400" />
+            <Sparkles size={14} className="text-violet-500" />
             AI Automation  •  Data Intelligence  •  Smart Systems
           </motion.div>
 
@@ -98,7 +103,7 @@ export default function Hero() {
                 initial={{opacity: 0, y: 20}}
                 animate={{opacity: 1, y: 0}}
                 transition={{delay: 0.3 + i * 0.06, duration: 0.6}}
-                className={i >= 3 ? "text-gradient" : "text-white"}
+                className={i >= 3 ? "text-gradient-vivid" : "text-[#1a1a2e]"}
               >
                 {word}{' '}
               </motion.span>
@@ -111,7 +116,7 @@ export default function Hero() {
             animate={{opacity: 1}}
             transition={{delay: 0.8, duration: 0.8}}
             dir="auto"
-            className="text-lg md:text-xl text-[#a0a3b5] mb-14 max-w-2xl mx-auto leading-relaxed font-medium"
+            className="text-lg md:text-xl text-[#555580] mb-14 max-w-2xl mx-auto leading-relaxed font-medium"
           >
             {t('sub_headline')}
           </motion.p>
@@ -124,21 +129,21 @@ export default function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-5"
           >
             <motion.a
-              whileHover={{scale: 1.03, boxShadow: "0 0 40px rgba(139,92,246,0.3)"}}
+              whileHover={{scale: 1.04, y: -2}}
               whileTap={{scale: 0.97}}
               href="#portfolio"
-              className="flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-2xl font-semibold shadow-lg shadow-purple-500/20 transition-all duration-300"
+              className="flex items-center gap-2.5 bg-gradient-to-r from-violet-600 via-purple-600 to-pink-500 text-white px-9 py-4 rounded-2xl font-semibold shadow-lg shadow-violet-500/25 transition-all duration-300 hover:shadow-violet-500/40"
             >
               {t('cta_projects')}
               <ArrowRight size={18} />
             </motion.a>
             <motion.a
-              whileHover={{scale: 1.03, borderColor: "rgba(139,92,246,0.4)"}}
+              whileHover={{scale: 1.04, y: -2}}
               whileTap={{scale: 0.97}}
               href="#contact"
-              className="flex items-center gap-2.5 bg-white/[0.04] backdrop-blur-lg text-white px-8 py-4 rounded-2xl font-semibold border border-white/[0.1] transition-all duration-300 hover:bg-white/[0.08]"
+              className="flex items-center gap-2.5 bg-white/80 backdrop-blur-lg text-[#1a1a2e] px-9 py-4 rounded-2xl font-semibold border border-violet-200/50 shadow-lg shadow-violet-100/30 transition-all duration-300 hover:border-violet-300 hover:shadow-violet-200/50"
             >
-              <Mail size={18} className="text-purple-400" />
+              <Mail size={18} className="text-violet-500" />
               {t('cta_cv')}
             </motion.a>
           </motion.div>
@@ -154,9 +159,9 @@ export default function Hero() {
           <motion.div
             animate={{y: [0, 8, 0]}}
             transition={{duration: 2, repeat: Infinity, ease: "easeInOut"}}
-            className="w-6 h-10 rounded-full border-2 border-white/10 flex items-start justify-center p-1.5"
+            className="w-6 h-10 rounded-full border-2 border-violet-300/30 flex items-start justify-center p-1.5"
           >
-            <motion.div className="w-1.5 h-1.5 rounded-full bg-purple-400/60" />
+            <motion.div className="w-1.5 h-1.5 rounded-full bg-violet-400" />
           </motion.div>
         </motion.div>
       </div>

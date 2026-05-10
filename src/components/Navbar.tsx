@@ -34,18 +34,18 @@ export default function Navbar() {
         transition={{duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94]}}
         className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#0a0a0f]/80 backdrop-blur-2xl border-b border-white/[0.06] shadow-lg shadow-black/20'
+            ? 'bg-white/70 backdrop-blur-2xl border-b border-violet-100/50 shadow-lg shadow-violet-100/10'
             : 'bg-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-shadow">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-violet-500/20 group-hover:shadow-violet-500/40 group-hover:scale-105 transition-all duration-300">
               Y
             </div>
-            <span className="text-lg font-bold tracking-tight text-white">
-              Yinon<span className="text-gradient">.AI</span>
+            <span className="text-lg font-bold tracking-tight text-[#1a1a2e]">
+              Yinon<span className="text-gradient-vivid">.AI</span>
             </span>
           </Link>
           
@@ -55,7 +55,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium text-[#a0a3b5] hover:text-white rounded-lg hover:bg-white/[0.04] transition-all duration-300"
+                className="px-4 py-2 text-sm font-medium text-[#555580] hover:text-violet-600 rounded-xl hover:bg-violet-50/50 transition-all duration-300"
               >
                 {link.label}
               </Link>
@@ -64,10 +64,9 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
-            {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-white/60 hover:text-white hover:bg-white/[0.06] transition-all"
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-[#555580] hover:text-violet-600 hover:bg-violet-50 transition-all"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -83,7 +82,7 @@ export default function Navbar() {
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0, y: -20}}
             transition={{duration: 0.3}}
-            className="fixed top-16 left-0 right-0 z-40 bg-[#0f1117]/95 backdrop-blur-2xl border-b border-white/[0.06] p-6 md:hidden"
+            className="fixed top-16 left-0 right-0 z-40 bg-white/90 backdrop-blur-2xl border-b border-violet-100/50 p-6 md:hidden shadow-xl shadow-violet-100/10"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
@@ -91,7 +90,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3 text-base font-medium text-[#a0a3b5] hover:text-white rounded-xl hover:bg-white/[0.04] transition-all duration-300"
+                  className="px-4 py-3 text-base font-medium text-[#555580] hover:text-violet-600 rounded-xl hover:bg-violet-50/50 transition-all duration-300"
                 >
                   {link.label}
                 </Link>

@@ -2,15 +2,15 @@
 
 import {useTranslations} from 'next-intl';
 import {motion} from 'framer-motion';
-import {Database, Code2, BarChart3, Workflow, Brain, Server, Cpu, Layers} from 'lucide-react';
+import {Database, Code2, BarChart3, Workflow, Brain, Layers} from 'lucide-react';
 
 const techItems = [
-  {name: 'Python', icon: Code2, color: 'text-yellow-400', glow: 'group-hover:shadow-yellow-500/10'},
-  {name: 'SQL', icon: Database, color: 'text-blue-400', glow: 'group-hover:shadow-blue-500/10'},
-  {name: 'Power BI', icon: BarChart3, color: 'text-amber-400', glow: 'group-hover:shadow-amber-500/10'},
-  {name: 'Make.com', icon: Workflow, color: 'text-purple-400', glow: 'group-hover:shadow-purple-500/10'},
-  {name: 'OpenAI', icon: Brain, color: 'text-emerald-400', glow: 'group-hover:shadow-emerald-500/10'},
-  {name: 'Next.js', icon: Layers, color: 'text-white', glow: 'group-hover:shadow-white/10'},
+  {name: 'Python', icon: Code2, color: 'text-yellow-600', bg: 'bg-yellow-100', shadow: 'hover:shadow-orange'},
+  {name: 'SQL', icon: Database, color: 'text-blue-600', bg: 'bg-blue-100', shadow: 'hover:shadow-blue'},
+  {name: 'Power BI', icon: BarChart3, color: 'text-amber-600', bg: 'bg-amber-100', shadow: 'hover:shadow-orange'},
+  {name: 'Make.com', icon: Workflow, color: 'text-purple-600', bg: 'bg-purple-100', shadow: 'hover:shadow-violet'},
+  {name: 'OpenAI', icon: Brain, color: 'text-emerald-600', bg: 'bg-emerald-100', shadow: 'hover:shadow-emerald'},
+  {name: 'Next.js', icon: Layers, color: 'text-[#1a1a2e]', bg: 'bg-slate-100', shadow: 'hover:shadow-violet'},
 ];
 
 export default function TechStack() {
@@ -26,13 +26,13 @@ export default function TechStack() {
           transition={{duration: 0.6}}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-extrabold mb-5 text-white tracking-tight" style={{fontFamily: 'var(--font-outfit)'}}>
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-5 text-[#1a1a2e] tracking-tight" style={{fontFamily: 'var(--font-outfit)'}}>
             {t('title')}
           </h2>
           <div className="section-line mx-auto" />
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
           {techItems.map((item, index) => {
             const Icon = item.icon;
             return (
@@ -46,13 +46,13 @@ export default function TechStack() {
                   stiffness: 100,
                   delay: index * 0.08
                 }}
-                whileHover={{y: -4, scale: 1.02}}
-                className={`group glass-panel rounded-2xl p-6 flex flex-col items-center gap-4 cursor-default transition-all duration-500 ${item.glow} hover:shadow-2xl hover:border-white/[0.12]`}
+                whileHover={{y: -6, scale: 1.03}}
+                className={`group glass-card rounded-2xl p-6 flex flex-col items-center gap-4 cursor-default transition-all duration-500 ${item.shadow}`}
               >
-                <div className="w-12 h-12 rounded-xl bg-white/[0.04] flex items-center justify-center group-hover:bg-white/[0.08] transition-all duration-300 border border-white/[0.04]">
-                  <Icon size={24} className={`${item.color} transition-transform duration-300 group-hover:scale-110`} />
+                <div className={`w-14 h-14 rounded-2xl ${item.bg} flex items-center justify-center group-hover:scale-110 transition-all duration-300`}>
+                  <Icon size={26} className={`${item.color}`} />
                 </div>
-                <h3 className="font-semibold text-white/70 text-sm group-hover:text-white transition-colors">{item.name}</h3>
+                <h3 className="font-semibold text-[#555580] text-sm group-hover:text-[#1a1a2e] transition-colors">{item.name}</h3>
               </motion.div>
             );
           })}

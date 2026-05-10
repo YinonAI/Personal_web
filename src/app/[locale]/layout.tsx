@@ -23,21 +23,16 @@ export default async function LocaleLayout({
 }) {
   const {locale} = await params;
 
-  // Ensure that the incoming `locale` is valid
   if (!routing.locales.includes(locale as any)) {
     notFound();
   }
 
-  // Providing all messages to the client
-  // side is the easiest way to get started
   const messages = await getMessages();
-
-  // Determine text direction
   const dir = locale === 'he' ? 'rtl' : 'ltr';
 
   return (
     <html lang={locale} dir={dir}>
-      <body className={`${inter.variable} ${outfit.variable} font-sans bg-[#0a0a0f] text-[#f0f0f5] antialiased min-h-screen`}>
+      <body className={`${inter.variable} ${outfit.variable} font-sans bg-[#fafbff] text-[#1a1a2e] antialiased min-h-screen`}>
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
