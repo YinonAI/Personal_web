@@ -1,0 +1,47 @@
+{
+  "Navigation": {
+    "home": "Home",
+    "services": "Capabilities",
+    "about": "About",
+    "tech": "Tech Stack",
+    "ai_lab": "AI Lab",
+    "portfolio": "Case Studies",
+    "contact": "Contact"
+  },
+  "Hero": {
+    "headline": "Architecting the Future of Business with AI & Data",
+    "sub_headline": "Harnessing engineering precision to build intelligent, autonomous systems that drive ROI.",
+    "cta_projects": "View Solutions",
+    "cta_cv": "Partner with Me"
+  },
+  "Services": {
+    "title": "Capabilities & Solutions",
+    "ai_title": "AI Sales Agents (LLMs)",
+    "ai_desc": "Deploy custom autonomous agents that engage leads and resolve queries instantly.",
+    "ai_impact": "Save 10+ hours/week",
+    "data_title": "Data Intelligence",
+    "data_desc": "Transform scattered datasets into interactive, actionable dashboards using Power BI and advanced SQL.",
+    "data_impact": "Make Smarter Decisions",
+    "workflow_title": "Smart Automation",
+    "workflow_desc": "Eliminate manual tasks with robust Make.com pipelines, scaling your operational efficiency.",
+    "workflow_impact": "Scale Fast"
+  },
+  "About": {
+    "title": "Systemic Efficiency",
+    "subtitle": "My Professional Narrative",
+    "content": "My foundation as a Mechanical Engineer (B.Sc.) acts as the blueprint for my technical architecture. I apply the same rigorous logic, structured testing, and precision required in physical engineering to build scalable digital automation and data infrastructures. Powered by professional certification in AI System Implementation and hands-on experience at BlueTech, I view every business process through the lens of efficiency and growth."
+  },
+  "TechStack": {
+    "title": "Core Engines"
+  },
+  "AILab": {
+    "title": "AI Interaction Lab",
+    "chat_placeholder": "Ask me how AI can automate your business..."
+  },
+  "Portfolio": {
+    "title": "Featured Case Studies"
+  },
+  "Contact": {
+    "title": "Let's Connect"
+  }
+}
